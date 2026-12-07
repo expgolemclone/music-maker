@@ -1,0 +1,57 @@
+# ピース (TV size) / いよわ feat. 音街ウナ: https://www.nicovideo.jp/watch/so46899289
+# Vocal lines: TOONED CREW, https://vocaloader.app/sequences/4326
+# Piano arrangement; harmony adapted from squidfestival's vocal harmonies.
+
+piano "left":
+  (tempo! 165) (midi-channel 1) (quant 94)
+  (vol 34) o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |
+  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  (vol 38) o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |
+  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |
+  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |
+  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  (vol 36) o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |
+  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |
+  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  (vol 42) o2 f+8 > c+ f+ a+ > c+ < a+ f+ c+ |
+  o2 f+8 > c+ f+ a+ > c+ < a+ f+ c+ |  o2 f+8 > c+ f+ a+ > c+ < a+ f+ c+ |  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |
+  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  o1 b8 > f+ b > d+ f+ d+ < b f+ |  (vol 38) o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |
+  o2 f+8 > c+ f+ a+ > c+ < a+ f+ c+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 f+8 > c+ f+ a+ > c+ < a+ f+ c+ |
+  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  o2 c+8 g+ > c+ e g+ e c+ < g+ |  (vol 44) o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |
+  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 f+8 > c+ f+ a+ > c+ < a+ f+ c+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  o2 c+8 g+ > c+ f g+ f c+ < g+ |
+  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  (vol 48) o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |
+  o2 c+8 g+ > c+ e g+ e c+ < g+ |  o2 f+8 > c+ f+ a+ > c+ < a+ f+ c+ |  o2 g+8 > d+ g+ b > d+ < b g+ d+ |  o2 c+8 g+ > c+ f g+ f c+ < g+ |
+  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  o2 d+8 a+ > d+ f+ a+ f+ d+ < a+ |  (vol 36) o2 d+1/>f+/a+ |
+
+piano "right":
+  (midi-channel 0) (quant 96)
+  (vol 70) r1 |  r1 |  r2 o4 d+8 o4 d+8 o4 e8 o4 f8 |  o4 f+1~ |
+  ~1 |  o4 e1~ |  ~2 o4 d+8 o4 d+8 o4 e8 o4 f8 |  o4 f+1~ |
+  ~1 |  o4 b1~ |  ~2 o4 d+8 o4 d+8 o4 e8 o4 f8 |  o4 f+1~ |
+  ~1 |  o4 e1~ |  ~2 o4 d+8 o4 d+8 o4 e8 o4 f8 |  o4 f+1~ |
+  ~1 |  o4 b1~ |  ~2 r2 |  (vol 68) o4 f+8 r8 o4 f+8 o4 g+8 o4 f+8 o4 f+8 r8 o4 f+8 |
+  o4 e4 o4 d+4 o4 d+8 r8 o4 e8 r8 |  o4 f+8 o4 f+8 o3 a+8 o3 b8 r2 |  r1 |  o4 f+8 r8 o4 f+8 o4 g+8 o4 f+8 o4 f+8 r8 o4 f+8 |
+  o4 e4 o4 d+4 o4 d+8 r8 o4 b8 r8 |  o5 c+8 r8 o4 b8 o4 a+8 o4 b8 r4. |  r1 |  (vol 72) o5 c+4 o4 a+8 o4 a+8 o4 a8 o4 a+8 r8 o4 a+8 |
+  o4 a8 o4 a+8 r8 o5 c+8 o5 c+8 r8 o5 d+8 r8 |  o5 c+8 r8 o4 a+8 o4 a+4 r4. |  r1 |  o4 a+4 o4 f+8 o4 f+8 o4 f8 o4 f+8 r8 o4 f+8 |
+  o4 f8 o4 f+8 r8 o4 f8 o4 f+8 r8 o4 g+8 r8 |  o4 f+8 r8 o3 b8 o3 b4. r4 |  r1 |  (vol 68) o4 f+8 r4 o4 a+8. o4 b8 r8. o5 d+8~ |
+  ~16 o5 c+8 r8. o4 f+8. o4 a+8. o4 b8 o4 a+8 |  o4 b8 r4 o5 g+8. o5 f+8 r8. o5 c8 |  o5 c+8 o5 c8 o5 c+2 r4 |  r2 o4 f+8 o4 f+8 o4 g+8 o4 a+8 |
+  o4 b8 r8 o4 a+8 r8 o4 g+8 r8 o4 d+8 r8 |  o4 c+4 o3 b8 o3 b8 o4 d+8 o4 d+8 o4 e8 o4 f8 |  (vol 75) o4 f+8 o4 f+8 o4 d+8 r8 o4 f+8 o4 f+8 o4 g+8 o4 a+8 |  o4 b8 o4 b8 o4 g8 r8 o4 b8 o4 a+8 o4 b8 o4 b8 |
+  o5 d+8 r8 o5 g+8 r8 o5 a+8 r8 o5 g+8 r8 |  o5 c+4 o4 b8 o4 a+8 o4 b4 r4 |  o4 b4 o4 a+8 o4 b8 o5 c+4 o4 b8 o5 c+8 |  o5 d4 o5 c+8 o4 b8 o5 a4 o5 g8 o5 f8 |
+  o5 f+8. o5 f+16 r4 o5 f+8. o5 f+16 r4 |  o5 f+8. o5 f+16 r4 o4 d+8 o4 d+8 o4 e8 o4 f8 |  (vol 79) o4 f+8 o4 f+8 o4 d+8 r8 o4 f+8 o4 f+8 o4 g+8 o4 a+8 |  o4 b8 o4 b8 o4 g8 r8 o4 b8 o4 a+8 o4 b8 o4 b8 |
+  o5 d+8 r8 o5 g+8 r8 o5 a+8 r8 o5 g+8 r8 |  o5 d+8 o5 c+4 r2~8 |  o4 b4 o4 a+8 o4 b8 o5 c+4 o4 b8 o5 c+8 |  o5 d4 o5 c+8 o4 b8 o5 e4 o5 d8 o5 e8 |
+  o5 f+2 o4 b8 o5 c+8 o5 d+8 o5 e8 |  o5 f+8. o5 f+16 r4 o5 f+8. o5 f+16 r4 |  o5 f+8. o5 f+16 r2. |
+
+piano "counter":
+  (midi-channel 2) (quant 96)
+  (vol 52) r1 |  r1 |  r1 |  r1 |
+  r1 |  r4 o4 b8 o5 c+8 o5 d+8 o5 g+8 r4 |  o5 g8 r4 o5 f+8 o5 c+8 r8 o5 e8 o5 c+8 |  o5 d+1 |
+  r1 |  o5 f+4 o5 d+8 o5 c+8 r4 o5 f+8 r8 |  o5 f+4 o5 d+8 o5 c+8 o5 c+8 o5 f+8 o5 g+8 o5 a+8 |  o5 a+1 |
+  o5 f+1 |  r4 o4 b8 o5 c+8 o5 d+8 o5 g+8 r4 |  o5 g8 r4 o5 f+8 o5 c+8 r8 o5 e8 o5 c+8 |  o5 d+1 |
+  r1 |  o5 f+4 o5 d+8 o5 c+8 r4 o5 f+8 r8 |  o5 f+4 o5 d+8 o5 c+8 r2 |  (vol 48) r1 |
+  r1 |  r4 o4 b8 o5 c+8 o5 d+8 o5 g+8 r4 |  o5 g8 r4 o5 f+8 o5 c+8 o5 c+8 o5 e8 o5 c+8 |  o5 d+2 r2 |
+  r1 |  o5 f+4 o5 d+8 o5 c+8 r4 o5 f+8 r8 |  o5 f+4 o5 d+8 o5 c+8 o5 c+8 o5 f+8 o5 g+8 o5 a+8 |  (vol 52) o5 a+1 |
+  o5 f+2. o5 f+4 |  r4 o4 b8 o5 c+8 o5 d+8 o5 g+8 r8 o5 g8 |  o5 g8 r4 o5 f+8 o5 c+8 r8 o5 e8 o5 c+8 |  o5 d+2 r2 |
+  r1 |  r1 |  r1 |  (vol 50) r1 |
+  r1 |  r1 |  r2 o5 b8 o5 b4 o5 a+8 |  o5 g+8 o5 f+8 o5 b8 o5 b2~8 |
+  r1 |  r1 |  (vol 56) o5 d+8 o5 d+8 o5 e8 o5 f8 o5 f+8 o5 f+8 r4 |  o5 f+8 o5 f+8 o5 g+8 o5 a+8 o5 b8 o5 b8 r4 |
+  r1 |  r2 o5 f+4 o5 d+8 o5 f+8 |  o5 g+4 r2. |  r1 |
+  o6 c+1 |  o5 a+1 |  (vol 58) o5 d+8 o5 d+8 o5 e8 o5 f8 o5 f+8 o5 f+8 r4 |  o5 f+8 o5 f+8 o5 g+8 o5 a+8 o5 b8 o5 b8 r4 |
+  r1 |  o5 f+8 r8 o5 b8 r8 o6 c+8 r8 o5 b8 o5 a+8 |  o5 b4 r2. |  r1 |
+  o6 c+1 |  o5 a+1 |  r1 |
