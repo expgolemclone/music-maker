@@ -26,12 +26,13 @@ pub struct MediaSession {
 }
 
 impl MediaSession {
-    pub fn new(next: Sender<Control>) -> Result<Self> {
+    pub fn new(sender: Sender<Control>) -> Result<Self> {
         let player = MediaPlayer::new()?;
         player.CommandManager()?.SetIsEnabled(false)?;
         let controls = player.SystemMediaTransportControls()?;
         controls.SetIsEnabled(true)?;
         controls.SetIsNextEnabled(true)?;
+        controls.SetIsPreviousEnabled(true)?;
         controls
             .DisplayUpdater()?
             .SetType(MediaPlaybackType::Music)?;
@@ -43,9 +44,13 @@ impl MediaSession {
                 '_,
                 SystemMediaTransportControlsButtonPressedEventArgs,
             >| {
-                if args.ok()?.Button()? == SystemMediaTransportControlsButton::Next {
-                    let _ = next.send(Control::Next(current.load(Ordering::SeqCst)));
-                }
+                let generation = current.load(Ordering::SeqCst);
+                let control = match args.ok()?.Button()? {
+                    SystemMediaTransportControlsButton::Next => Control::Next(generation),
+                    SystemMediaTransportControlsButton::Previous => Control::Previous(generation),
+                    _ => return Ok(()),
+                };
+                let _ = sender.send(control);
                 Ok(())
             },
         ))?;

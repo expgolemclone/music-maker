@@ -12,6 +12,7 @@ use windows::Win32::System::WinRT::{RO_INIT_MULTITHREADED, RoInitialize, RoUnini
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Control {
     Next(u64),
+    Previous(u64),
     Quit,
 }
 
@@ -48,6 +49,14 @@ fn collect_scores(dir: &Path, scores: &mut Vec<PathBuf>) -> Result<()> {
     Ok(())
 }
 
+fn next_index(index: usize, outcome: player::Outcome) -> Option<usize> {
+    match outcome {
+        player::Outcome::Finished | player::Outcome::Next => Some(index + 1),
+        player::Outcome::Previous => Some(index.saturating_sub(1)),
+        player::Outcome::Quit => None,
+    }
+}
+
 fn run() -> Result<()> {
     let mut args = env::args_os().skip(1);
     let score = args.next();
@@ -76,13 +85,17 @@ fn run() -> Result<()> {
     let states = player::state_directory()?;
 
     let mut last_finished = 0;
-    for score in scores {
+    let mut index = 0;
+    while let Some(score) = scores.get(index) {
         println!("{}", score.display());
-        let generation = session.set_score(&score)?;
-        match player::play(&score, &states, &receiver, last_finished)? {
-            player::Outcome::Finished => last_finished = generation,
-            player::Outcome::Skipped => {}
-            player::Outcome::Quit => break,
+        let generation = session.set_score(score)?;
+        let outcome = player::play(score, &states, &receiver, last_finished)?;
+        if matches!(outcome, player::Outcome::Finished) {
+            last_finished = generation;
+        }
+        match next_index(index, outcome) {
+            Some(next) => index = next,
+            None => break,
         }
     }
     Ok(())
@@ -95,5 +108,21 @@ fn main() -> std::process::ExitCode {
             eprintln!("Error: {error:#}");
             std::process::ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use player::Outcome;
+
+    #[test]
+    fn playlist_moves_in_both_directions_without_wrapping() {
+        assert_eq!(next_index(0, Outcome::Previous), Some(0));
+        assert_eq!(next_index(1, Outcome::Previous), Some(0));
+        assert_eq!(next_index(2, Outcome::Previous), Some(1));
+        assert_eq!(next_index(0, Outcome::Next), Some(1));
+        assert_eq!(next_index(1, Outcome::Finished), Some(2));
+        assert_eq!(next_index(1, Outcome::Quit), None);
     }
 }

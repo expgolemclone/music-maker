@@ -25,14 +25,16 @@ const POLL: Duration = Duration::from_millis(100);
 
 pub enum Outcome {
     Finished,
-    Skipped,
+    Next,
+    Previous,
     Quit,
 }
 
 impl From<Control> for Outcome {
     fn from(control: Control) -> Self {
         match control {
-            Control::Next(_) => Self::Skipped,
+            Control::Next(_) => Self::Next,
+            Control::Previous(_) => Self::Previous,
             Control::Quit => Self::Quit,
         }
     }
@@ -168,10 +170,14 @@ fn find_ready(states: &Path, launcher_pid: u32) -> Result<Option<PlayerInfo>> {
     Ok(None)
 }
 
-fn next_control(receiver: &Receiver<Control>, last_finished: u64) -> Result<Option<Control>> {
+fn receive_control(receiver: &Receiver<Control>, last_finished: u64) -> Result<Option<Control>> {
     match receiver.recv_timeout(POLL) {
-        // A late press for a naturally finished score must not skip the next one.
-        Ok(Control::Next(generation)) if generation <= last_finished => Ok(None),
+        // A late press for a naturally finished score must not affect the next one.
+        Ok(Control::Next(generation) | Control::Previous(generation))
+            if generation <= last_finished =>
+        {
+            Ok(None)
+        }
         Ok(control) => Ok(Some(control)),
         Err(RecvTimeoutError::Timeout) => Ok(None),
         Err(RecvTimeoutError::Disconnected) => bail!("Media control channel disconnected"),
@@ -205,7 +211,7 @@ impl Player {
     ) -> Result<Outcome> {
         let deadline = Instant::now() + Duration::from_secs(30);
         loop {
-            if let Some(control) = next_control(receiver, last_finished)? {
+            if let Some(control) = receive_control(receiver, last_finished)? {
                 return Ok(control.into());
             }
             if let Some(status) = self.process.try_wait()? {
@@ -231,7 +237,7 @@ impl Player {
         let mut play = Process::start(&mut cmd)?;
         let mut scheduled = false;
         loop {
-            if let Some(control) = next_control(receiver, last_finished)? {
+            if let Some(control) = receive_control(receiver, last_finished)? {
                 play.terminate()?;
                 return Ok(control.into());
             }
@@ -305,20 +311,24 @@ mod tests {
     use super::*;
 
     #[test]
-    fn late_next_after_natural_completion_does_not_skip_the_next_score() -> Result<()> {
+    fn late_navigation_after_natural_completion_does_not_affect_the_next_score() -> Result<()> {
         let (sender, receiver) = std::sync::mpsc::channel();
         sender.send(Control::Next(1))?;
+        sender.send(Control::Previous(1))?;
         sender.send(Control::Next(2))?;
+        sender.send(Control::Previous(2))?;
         sender.send(Control::Quit)?;
-        assert_eq!(next_control(&receiver, 1)?, None);
-        assert_eq!(next_control(&receiver, 1)?, Some(Control::Next(2)));
-        assert_eq!(next_control(&receiver, 1)?, Some(Control::Quit));
+        assert_eq!(receive_control(&receiver, 1)?, None);
+        assert_eq!(receive_control(&receiver, 1)?, None);
+        assert_eq!(receive_control(&receiver, 1)?, Some(Control::Next(2)));
+        assert_eq!(receive_control(&receiver, 1)?, Some(Control::Previous(2)));
+        assert_eq!(receive_control(&receiver, 1)?, Some(Control::Quit));
 
-        // Consecutive presses for a skipped score remain queued as separate skips.
+        // Consecutive presses for a skipped score remain queued in order.
+        sender.send(Control::Previous(3))?;
         sender.send(Control::Next(3))?;
-        sender.send(Control::Next(3))?;
-        assert_eq!(next_control(&receiver, 1)?, Some(Control::Next(3)));
-        assert_eq!(next_control(&receiver, 1)?, Some(Control::Next(3)));
+        assert_eq!(receive_control(&receiver, 1)?, Some(Control::Previous(3)));
+        assert_eq!(receive_control(&receiver, 1)?, Some(Control::Next(3)));
         Ok(())
     }
 
