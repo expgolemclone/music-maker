@@ -1,6 +1,6 @@
 [tasks.play]
 alias = "play-all"
 description = "Play one Alda score, or all scores in songs in path order"
-file = "scripts/play.ps1"
+run = "cargo run --quiet --bin music-maker --"
 quiet = true
 raw = true
